@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Emergency Plumbing Services | Fast Local Response</title>
+    <title>Plomberie Casablanca | Dépannage plomberie Casablanca 24/7</title>
     <meta
       name="description"
-      content="Need an emergency plumber? We provide fast, 24/7 local plumbing response with upfront pricing and licensed technicians. Call now for immediate service."
+      content="Plomberie Casablanca : dépannage plomberie Casablanca 24/7, intervention rapide, techniciens qualifiés et prix transparents. Appelez maintenant pour une intervention urgente."
     />
     <meta
       name="keywords"
-      content="emergency plumber, local plumbing service, 24/7 plumber, leak repair, burst pipe"
+      content="plomberie casablanca, dépannage plomberie casablanca, plombier casablanca, تدخل سباكة الدار البيضاء, سباك الدار البيضاء, إصلاح تسرب الماء, urgence plomberie"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "Emergency Plumbing",
+        "name": "Plomberie Casablanca",
         "image": "https://example.com/images/emergency-plumbing-hero.jpg",
-        "url": "https://example.com",
+        "url": "https://example.com/casablanca",
         "telephone": "+1-555-123-4567",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Metro Area",
-          "addressRegion": "CA",
-          "addressCountry": "US"
+          "streetAddress": "[Adresse à Casablanca]",
+          "addressLocality": "Casablanca",
+          "addressRegion": "Casablanca-Settat",
+          "addressCountry": "MA"
         },
-        "areaServed": ["Downtown", "Northside", "West End", "Riverside"],
+        "areaServed": ["Maarif", "Anfa", "Bourgogne", "Sidi Maarouf"],
         "openingHours": "Mo-Su 00:00-23:59",
         "sameAs": [
           "https://www.facebook.com/yourbusiness",
@@ -66,24 +67,123 @@
       fbq("track", "PageView");
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+      @layer theme {
+        :root {
+          --accent: #0ea5e9;
+          --accent-strong: #0284c7;
+          --whatsapp: #25d366;
+        }
+      }
+
+      @layer components {
+        .lead-card {
+          @apply rounded-3xl border border-slate-200 bg-white p-6 shadow-xl;
+        }
+
+        .lead-container {
+          @apply rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl;
+        }
+
+        .lang-switcher {
+          @apply mb-5 flex flex-wrap justify-center gap-3;
+        }
+
+        .lang-switcher button {
+          @apply min-h-12 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-slate-300;
+        }
+
+        .lang-switcher button.active {
+          @apply border-sky-600 bg-sky-600 text-white;
+        }
+
+        .content-wrapper {
+          @apply text-base text-slate-700;
+        }
+
+        .content-wrapper h2 {
+          @apply text-2xl font-bold text-slate-900;
+        }
+
+        .content-wrapper p {
+          @apply mt-2 text-sm text-slate-600;
+        }
+
+        .cta-button {
+          @apply mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-white shadow-lg;
+          background: var(--whatsapp);
+          box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+        }
+
+        .lead-toggle {
+          @apply inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 px-4 text-sm font-semibold text-slate-700 transition hover:border-slate-300;
+        }
+
+        .lead-toggle--active {
+          @apply border-sky-600 bg-sky-50 text-sky-700;
+        }
+
+        .lead-field {
+          @apply w-full min-h-12 rounded-xl border border-slate-200 px-3 py-3 text-sm;
+        }
+
+        .lead-button {
+          @apply min-h-12 w-full rounded-full bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow hover:bg-sky-500;
+        }
+
+        .lead-card[dir="rtl"] {
+          @apply text-right;
+        }
+
+        .whatsapp-float {
+          @apply fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg;
+          background: var(--whatsapp);
+        }
+
+        .whatsapp-float:focus-visible {
+          @apply outline-none ring-4 ring-emerald-200;
+        }
+      }
+
+      @layer utilities {
+        @keyframes pulse-soft {
+          0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+          }
+          70% {
+            transform: scale(1.04);
+            box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+          }
+          100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+          }
+        }
+
+        .animate-pulse-soft {
+          animation: pulse-soft 2.6s ease-out infinite;
+        }
+      }
+    </style>
   </head>
   <body class="bg-slate-50 text-slate-900">
     <header class="bg-white shadow-sm">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <div class="flex items-center gap-3">
           <div class="flex h-10 w-10 items-center justify-center rounded-full bg-sky-600 text-white font-bold">
-            EP
+            PC
           </div>
           <div>
-            <p class="text-lg font-semibold">Emergency Plumbing</p>
-            <p class="text-xs text-slate-500">24/7 Local Response</p>
+            <p class="text-lg font-semibold">Plomberie Casablanca</p>
+            <p class="text-xs text-slate-500">Intervention locale 24/7</p>
           </div>
         </div>
         <a
           href="tel:+15551234567"
           class="rounded-full bg-sky-600 px-5 py-2 text-sm font-semibold text-white shadow hover:bg-sky-500"
         >
-          Call Now
+          Appeler maintenant
         </a>
       </div>
     </header>
@@ -92,64 +192,68 @@
       <section class="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-slate-100">
         <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
           <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">Emergency Plumbing • Local Experts</p>
+            <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">Plomberie urgente • Experts locaux</p>
             <h1 class="mt-4 text-4xl font-bold leading-tight text-slate-900 md:text-5xl">
-              Rapid Emergency Plumbing Help When Minutes Matter
+              Dépannage plomberie Casablanca rapide, quand chaque minute compte
             </h1>
             <p class="mt-4 text-lg text-slate-600">
-              Burst pipes, backed-up drains, and leaking water heaters don’t wait. Our licensed plumbers
-              are ready 24/7 with transparent pricing and fast arrival times across the metro area.
+              Fuites, canalisations bouchées et chauffe-eau en panne n’attendent pas. Nos plombiers
+              qualifiés interviennent 24/7 avec des tarifs clairs partout à Casablanca.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href="tel:+15551234567"
                 class="rounded-full bg-sky-600 px-7 py-3 text-base font-semibold text-white shadow-lg hover:bg-sky-500"
               >
-                Call Now: (555) 123-4567
+                Appeler الآن: (555) 123-4567
               </a>
               <div class="text-sm text-slate-500">
-                Average response time: <span class="font-semibold text-slate-700">35 minutes</span>
+                Temps moyen d’arrivée : <span class="font-semibold text-slate-700">35 minutes</span>
               </div>
             </div>
             <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-600">
               <div>
-                <p class="font-semibold text-slate-800">✔ Licensed & Insured</p>
-                <p>Trusted local technicians</p>
+                <p class="font-semibold text-slate-800">✔ Agréés & assurés</p>
+                <p>Techniciens locaux de confiance</p>
               </div>
               <div>
-                <p class="font-semibold text-slate-800">✔ Upfront Pricing</p>
-                <p>No surprises on invoices</p>
+                <p class="font-semibold text-slate-800">✔ Prix transparents</p>
+                <p>Aucune surprise sur la facture</p>
               </div>
               <div>
-                <p class="font-semibold text-slate-800">✔ 24/7 Dispatch</p>
-                <p>Always on-call support</p>
+                <p class="font-semibold text-slate-800">✔ Dépannage 24/7</p>
+                <p>Support دائم في أي وقت</p>
               </div>
             </div>
           </div>
-          <div class="rounded-3xl bg-white p-8 shadow-xl">
-            <p class="text-xs font-semibold uppercase tracking-wide text-sky-600">Immediate Service Request</p>
-            <h2 class="mt-2 text-2xl font-bold text-slate-900">Get a Plumber On the Way</h2>
-            <p class="mt-3 text-sm text-slate-600">
-              Call now or request a call-back in minutes. We serve residential and commercial emergencies
-              across the area.
-            </p>
-            <div class="mt-6 space-y-4 text-sm text-slate-600">
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p class="font-semibold text-slate-900">Service Area</p>
-                <p>Downtown • Northside • West End • Riverside</p>
-              </div>
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p class="font-semibold text-slate-900">Emergency Hotline</p>
-                <p class="text-lg font-semibold text-slate-900">(555) 123-4567</p>
-              </div>
+          <section class="lead-container">
+            <div class="lang-switcher">
+              <button onclick="setLanguage('fr')" class="active" type="button">Français</button>
+              <button onclick="setLanguage('ar')" type="button">العربية</button>
+            </div>
+
+            <div id="content-fr" class="content-wrapper">
+              <h2>Besoin d'un expert à Casablanca ?</h2>
+              <p>Estimation gratuite en 5 minutes via WhatsApp.</p>
               <a
-                href="tel:+15551234567"
-                class="flex items-center justify-center rounded-full bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-emerald-400"
+                href="https://wa.me/212707458573?text=Bonjour, je vous contacte depuis le site pour un devis."
+                class="cta-button"
               >
-                Call Now for Immediate Dispatch
+                <span aria-hidden="true">💬</span> Discuter sur WhatsApp
               </a>
             </div>
-          </div>
+
+            <div id="content-ar" class="content-wrapper" style="display: none;" dir="rtl">
+              <h2>محتاج خبير في الدار البيضاء؟</h2>
+              <p>تقدير مجاني في 5 دقائق عبر الواتساب.</p>
+              <a
+                href="https://wa.me/212707458573?text=السلام عليكم، أريد استفسار بخصوص خدماتكم"
+                class="cta-button"
+              >
+                <span aria-hidden="true">💬</span> تواصل معنا عبر الواتساب
+              </a>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -157,21 +261,21 @@
         <div class="mx-auto max-w-6xl px-6 py-14">
           <div class="grid gap-8 md:grid-cols-3">
             <div class="rounded-2xl border border-slate-100 bg-slate-50 p-6">
-              <h3 class="text-lg font-semibold text-slate-900">Emergency Repairs</h3>
+              <h3 class="text-lg font-semibold text-slate-900">Réparations urgentes</h3>
               <p class="mt-2 text-sm text-slate-600">
-                Fast fixes for burst pipes, slab leaks, clogged drains, and water heater failures.
+                Intervention rapide pour fuites, canalisations bouchées et chauffe-eau en panne.
               </p>
             </div>
             <div class="rounded-2xl border border-slate-100 bg-slate-50 p-6">
-              <h3 class="text-lg font-semibold text-slate-900">Local Technicians</h3>
+              <h3 class="text-lg font-semibold text-slate-900">Techniciens locaux</h3>
               <p class="mt-2 text-sm text-slate-600">
-                Locally based plumbers arrive with stocked vehicles and the tools to solve it on site.
+                Plombiers basés à Casablanca, équipés pour résoudre le problème sur place.
               </p>
             </div>
             <div class="rounded-2xl border border-slate-100 bg-slate-50 p-6">
-              <h3 class="text-lg font-semibold text-slate-900">Transparent Pricing</h3>
+              <h3 class="text-lg font-semibold text-slate-900">Tarifs clairs</h3>
               <p class="mt-2 text-sm text-slate-600">
-                We walk you through the repair plan and pricing before any work begins.
+                Explication du plan d’intervention et du prix avant chaque réparation.
               </p>
             </div>
           </div>
@@ -182,31 +286,31 @@
         <div class="mx-auto max-w-6xl px-6 py-14">
           <div class="grid gap-8 md:grid-cols-2 md:items-center">
             <div>
-              <h2 class="text-3xl font-bold">Why Homeowners Choose Us</h2>
+              <h2 class="text-3xl font-bold">Pourquoi les clients nous choisissent</h2>
               <p class="mt-4 text-slate-300">
-                We focus on rapid response, clear communication, and quality workmanship. Our team is
-                ready to help you prevent water damage and restore peace of mind.
+                Nous misons sur la rapidité, la communication claire et la qualité. Notre équipe agit
+                vite pour limiter les dégâts d’eau et vous rassurer.
               </p>
               <ul class="mt-6 space-y-3 text-sm text-slate-200">
-                <li>• 24/7 live dispatch and phone support</li>
-                <li>• Fully licensed, insured, and background-checked techs</li>
-                <li>• Clean arrival windows and courteous service</li>
-                <li>• Emergency-ready equipment on every truck</li>
+                <li>• Dispatch 24/7 et assistance téléphonique</li>
+                <li>• Techniciens qualifiés, assurés et vérifiés</li>
+                <li>• Arrivées ponctuelles et service courtois</li>
+                <li>• Équipement d’urgence à chaque intervention</li>
               </ul>
             </div>
             <div class="rounded-3xl bg-white/10 p-8">
-              <p class="text-sm font-semibold uppercase tracking-wide text-slate-200">Customer Reviews</p>
+              <p class="text-sm font-semibold uppercase tracking-wide text-slate-200">Avis clients</p>
               <div class="mt-4 space-y-4 text-sm text-slate-100">
                 <div class="rounded-2xl bg-white/5 p-4">
-                  “Called at 2am and a tech arrived in under 40 minutes. Clear pricing and the leak was
-                  fixed fast.”
+                  “Appelé à 2h du matin, un technicien est arrivé en moins de 40 minutes. Prix clair et
+                  fuite réparée rapidement.”
                 </div>
                 <div class="rounded-2xl bg-white/5 p-4">
-                  “Professional, friendly, and efficient. They kept us updated and stopped the water
-                  damage quickly.”
+                  “Professionnels, rapides et efficaces. Ils nous ont tenus informés et ont stoppé la
+                  fuite immédiatement.”
                 </div>
               </div>
-              <div class="mt-6 text-sm text-slate-300">Rated 4.9/5 by 120+ local homeowners</div>
+              <div class="mt-6 text-sm text-slate-300">Noté 4.9/5 par 120+ clients à Casablanca</div>
             </div>
           </div>
         </div>
@@ -216,33 +320,88 @@
         <div class="mx-auto max-w-6xl px-6 py-14">
           <div class="grid gap-10 md:grid-cols-2 md:items-center">
             <div class="rounded-3xl border border-slate-100 bg-slate-50 p-8">
-              <h2 class="text-2xl font-bold text-slate-900">Service Areas & Hours</h2>
+              <h2 class="text-2xl font-bold text-slate-900">Zones & horaires</h2>
               <p class="mt-3 text-sm text-slate-600">
-                Serving the greater metro area with fast response times. We dispatch emergency plumbers
-                24/7, including weekends and holidays.
+                Nous couvrons Casablanca avec un temps d’arrivée rapide. Dépannage 24/7, weekends et
+                jours fériés inclus.
               </p>
               <div class="mt-4 space-y-2 text-sm text-slate-600">
-                <p><span class="font-semibold text-slate-800">Primary Areas:</span> Midtown, Lakeview, South Hills</p>
-                <p><span class="font-semibold text-slate-800">Extended Areas:</span> Eastwood, Greenfield, Westbrook</p>
-                <p><span class="font-semibold text-slate-800">Hours:</span> 24/7 Emergency Dispatch</p>
+                <p><span class="font-semibold text-slate-800">Zones principales :</span> Maarif, Anfa, Bourgogne</p>
+                <p><span class="font-semibold text-slate-800">Zones étendues :</span> Sidi Maarouf, Ain Sebaa, Hay Hassani</p>
+                <p><span class="font-semibold text-slate-800">Horaires :</span> 24/7 urgence plomberie</p>
               </div>
             </div>
             <div>
-              <h3 class="text-2xl font-bold text-slate-900">Need immediate help?</h3>
+              <h3 class="text-2xl font-bold text-slate-900">Besoin d’aide immédiate ?</h3>
               <p class="mt-3 text-sm text-slate-600">
-                Call now to speak with a dispatcher and get a licensed plumber on the way. We prioritize
-                emergency calls to minimize damage.
+                Appelez maintenant pour parler à un dispatcher et envoyer un plombier qualifié. Nous
+                priorisons les urgences pour limiter les dégâts.
               </p>
               <a
                 href="tel:+15551234567"
                 class="mt-6 inline-flex items-center rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-sky-500"
               >
-                Call Now: (555) 123-4567
+                Appeler الآن : (555) 123-4567
               </a>
               <div class="mt-4 text-xs text-slate-500">
-                Licensed • Bonded • Insured • Same-day emergency response
+                Agréé • Assuré • Intervention urgente le jour même
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-slate-50">
+        <div class="mx-auto max-w-6xl px-6 py-14">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-sky-600">Blog Casablanca</p>
+              <h2 class="mt-2 text-2xl font-bold text-slate-900">Articles récents</h2>
+              <p class="mt-3 text-sm text-slate-600">
+                Conseils locaux pour la plomberie, le dépannage et l’entretien à Casablanca.
+              </p>
+            </div>
+          </div>
+          <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <a class="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" href="./blog/plomberie-maarif.html">
+              <p class="text-xs font-semibold uppercase tracking-wide text-sky-600">Maârif</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900 group-hover:text-sky-600">
+                Plomberie à Maârif : urgences et solutions rapides
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Fuites, canalisations bouchées et chauffe-eau : les bons réflexes à Maârif.
+              </p>
+              <span class="mt-4 inline-flex text-sm font-semibold text-sky-600">Lire l’article →</span>
+            </a>
+            <a class="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" href="./blog/depannage-anfa.html">
+              <p class="text-xs font-semibold uppercase tracking-wide text-sky-600">Anfa</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900 group-hover:text-sky-600">
+                Dépannage plomberie Anfa : intervention rapide 24/7
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Signes d’alerte, urgence et dépannage express à Anfa Casablanca.
+              </p>
+              <span class="mt-4 inline-flex text-sm font-semibold text-sky-600">Lire l’article →</span>
+            </a>
+            <a class="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" href="./blog/chauffe-eau-casablanca.html">
+              <p class="text-xs font-semibold uppercase tracking-wide text-sky-600">Chauffe-eau</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900 group-hover:text-sky-600">
+                Chauffe-eau Casablanca : dépannage et entretien essentiels
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Symptômes de panne, entretien et intervention rapide pour votre chauffe-eau.
+              </p>
+              <span class="mt-4 inline-flex text-sm font-semibold text-sky-600">Lire l’article →</span>
+            </a>
+            <a class="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" href="./blog/reparation-fuite-casablanca.html">
+              <p class="text-xs font-semibold uppercase tracking-wide text-sky-600">Fuite d’eau</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900 group-hover:text-sky-600">
+                Réparation fuite d’eau Casablanca : guide pratique
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Étapes d’urgence et conseils pour limiter les dégâts à Casablanca.
+              </p>
+              <span class="mt-4 inline-flex text-sm font-semibold text-sky-600">Lire l’article →</span>
+            </a>
           </div>
         </div>
       </section>
@@ -252,18 +411,46 @@
       <div class="mx-auto max-w-6xl px-6 py-10">
         <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p class="text-lg font-semibold text-white">Emergency Plumbing</p>
-            <p class="mt-2 text-sm">Fast local plumbing support 24/7.</p>
+            <p class="text-lg font-semibold text-white">Plomberie Casablanca</p>
+            <p class="mt-2 text-sm">Dépannage plomberie rapide 24/7.</p>
           </div>
           <div class="text-sm">
-            <p>Emergency Hotline: <a class="font-semibold text-white" href="tel:+15551234567">(555) 123-4567</a></p>
-            <p>Serving the Metro Area • Open 24/7</p>
+            <p>Hotline urgence : <a class="font-semibold text-white" href="tel:+15551234567">(555) 123-4567</a></p>
+            <p>Casablanca • Ouvert 24/7</p>
           </div>
         </div>
         <div class="mt-6 text-xs text-slate-500">
-          © 2026 Emergency Plumbing. All rights reserved.
+          © 2026 Plomberie Casablanca. Tous droits réservés.
         </div>
       </div>
     </footer>
+    <a
+      class="whatsapp-float animate-pulse-soft"
+      href="https://wa.me/212707458573"
+      aria-label="WhatsApp"
+      target="_blank"
+      rel="noopener"
+    >
+      <span class="text-2xl">💬</span>
+    </a>
+    <script>
+      function setLanguage(lang) {
+        const fr = document.getElementById("content-fr");
+        const ar = document.getElementById("content-ar");
+        const buttons = document.querySelectorAll(".lang-switcher button");
+
+        if (lang === "ar") {
+          fr.style.display = "none";
+          ar.style.display = "block";
+          buttons[1].classList.add("active");
+          buttons[0].classList.remove("active");
+        } else {
+          fr.style.display = "block";
+          ar.style.display = "none";
+          buttons[0].classList.add("active");
+          buttons[1].classList.remove("active");
+        }
+      }
+    </script>
   </body>
 </html>
