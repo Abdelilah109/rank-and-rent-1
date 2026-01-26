@@ -1,4 +1,4 @@
-import { getAllActiveTests, getTestResults } from '../../lib/ab-testing';
+import { getAllActiveTests, getTestResults, initializeABTest } from '../../lib/ab-testing';
 
 export default async function handler(req, res) {
   // Check if user is authenticated
@@ -17,6 +17,15 @@ export default async function handler(req, res) {
 
   try {
     const { testId } = req.query;
+
+    // Initialize some demo tests if none exist
+    if (getAllActiveTests().length === 0) {
+      await initializeABTest('casablanca', 'Casablanca');
+      await initializeABTest('rabat', 'Rabat');
+      await initializeABTest('marrakech', 'Marrakech');
+      await initializeABTest('fes', 'Fès');
+      await initializeABTest('tanger', 'Tanger');
+    }
 
     if (testId) {
       // Get specific test results
