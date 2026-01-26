@@ -301,7 +301,7 @@ export default function Home({ projects }) {
           </div>
         </section>
 
-        {/* Creative Content Block */}
+        {/* Creative Content Block - Updated */}
         <section className="mb-16">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">🎯 Pourquoi Nous Choisir ?</h2>
