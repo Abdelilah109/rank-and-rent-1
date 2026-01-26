@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   try {
     // Test Notion connection
     const notion = new Client({ auth: process.env.NOTION_API_KEY });
-    const databaseId = process.env.NOTION_DATABASE_ID || '4a940400063e443d9bfba684402083ea';
+    const databaseId = process.env.NOTION_DATABASE_ID || '17441841-e7d9-49f4-9db8-f8d7ef56aaa2';
 
     console.log('Testing Notion API...');
     console.log('API Key exists:', !!process.env.NOTION_API_KEY);
