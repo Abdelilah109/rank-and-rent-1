@@ -18,13 +18,20 @@ export default async function handler(req, res) {
   try {
     const { testId } = req.query;
 
-    // Initialize some demo tests if none exist
+    // Initialize tests for real cities from Notion data
     if (getAllActiveTests().length === 0) {
-      await initializeABTest('casablanca', 'Casablanca');
-      await initializeABTest('rabat', 'Rabat');
-      await initializeABTest('marrakech', 'Marrakech');
-      await initializeABTest('fes', 'Fès');
-      await initializeABTest('tanger', 'Tanger');
+      // Get real cities from Notion
+      const { fetchProjects } = await import('../../lib/notion');
+      const projects = await fetchProjects();
+      
+      // Initialize A/B tests for cities that have data
+      const uniqueCities = [...new Set(projects.map(p => p.citySlug))];
+      for (const citySlug of uniqueCities) {
+        if (citySlug && citySlug !== 'test-lead-plomberie-casablanca') {
+          const project = projects.find(p => p.citySlug === citySlug);
+          await initializeABTest(citySlug, project.targetCity || citySlug);
+        }
+      }
     }
 
     if (testId) {
