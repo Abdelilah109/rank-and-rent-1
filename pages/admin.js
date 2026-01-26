@@ -290,10 +290,10 @@ export default function Admin() {
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full mr-3"></div>
+                      <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
                       <span className="text-gray-700">Notion Database</span>
                     </div>
-                    <span className="text-yellow-600 font-semibold">Mode Demo</span>
+                    <span className="text-green-600 font-semibold">Connecté</span>
                   </div>
                 </div>
               </div>
