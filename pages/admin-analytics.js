@@ -19,11 +19,15 @@ export default function AdminAnalytics() {
         ? '/api/admin-analytics'
         : `/api/admin-analytics?citySlug=${selectedCity}`;
       
+      console.log('Fetching analytics from:', url);
+      
       const response = await fetch(url, {
         headers: {
           'X-Admin-Password': 'plomberie2026'
         }
       });
+      
+      console.log('Analytics response status:', response.status);
       
       if (response.status === 401) {
         setError('Unauthorized');
@@ -32,6 +36,7 @@ export default function AdminAnalytics() {
       }
       
       const data = await response.json();
+      console.log('Analytics data:', data);
       setAnalytics(data);
       setLoading(false);
     } catch (error) {

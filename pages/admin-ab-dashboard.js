@@ -15,11 +15,14 @@ export default function AdminABDashboard() {
 
   const fetchTests = async () => {
     try {
+      console.log('Fetching A/B tests...');
       const response = await fetch('/api/admin-ab-dashboard', {
         headers: {
           'X-Admin-Password': 'plomberie2026'
         }
       });
+      
+      console.log('Response status:', response.status);
       
       if (response.status === 401) {
         setError('Unauthorized');
@@ -28,6 +31,7 @@ export default function AdminABDashboard() {
       }
       
       const data = await response.json();
+      console.log('A/B Tests data:', data);
       setTests(data.tests || []);
       setLoading(false);
     } catch (error) {
