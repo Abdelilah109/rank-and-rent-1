@@ -32,9 +32,21 @@ export default function AdminABDashboard() {
       });
       
       console.log('Response status:', response.status);
+      console.log('Response headers:', response.headers);
       
       if (response.status === 401) {
-        setError('Unauthorized');
+        setError('Unauthorized - Please login again');
+        setLoading(false);
+        // Clear authentication and redirect to login
+        localStorage.removeItem('admin_authenticated');
+        window.location.href = '/admin';
+        return;
+      }
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Response error:', errorText);
+        setError(`Server error: ${response.status}`);
         setLoading(false);
         return;
       }
@@ -42,10 +54,11 @@ export default function AdminABDashboard() {
       const data = await response.json();
       console.log('A/B Tests data:', data);
       setTests(data.tests || []);
+      setError('');
       setLoading(false);
     } catch (error) {
       console.error('Error fetching tests:', error);
-      setError('Failed to load data');
+      setError('Connection failed. Please check your internet connection and try again.');
       setLoading(false);
     }
   };

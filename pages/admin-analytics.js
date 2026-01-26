@@ -39,7 +39,18 @@ export default function AdminAnalytics() {
       console.log('Analytics response status:', response.status);
       
       if (response.status === 401) {
-        setError('Unauthorized');
+        setError('Unauthorized - Please login again');
+        setLoading(false);
+        // Clear authentication and redirect to login
+        localStorage.removeItem('admin_authenticated');
+        window.location.href = '/admin';
+        return;
+      }
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Analytics response error:', errorText);
+        setError(`Server error: ${response.status}`);
         setLoading(false);
         return;
       }
@@ -47,10 +58,11 @@ export default function AdminAnalytics() {
       const data = await response.json();
       console.log('Analytics data:', data);
       setAnalytics(data);
+      setError('');
       setLoading(false);
     } catch (error) {
       console.error('Error fetching analytics:', error);
-      setError('Failed to load data');
+      setError('Connection failed. Please check your internet connection and try again.');
       setLoading(false);
     }
   };

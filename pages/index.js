@@ -30,6 +30,7 @@ export default function Home({ projects }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Plomberie d'Urgence Casablanca | Service 24/7" />
         <meta name="twitter:description" content="Service de plomberie d'urgence à Casablanca, disponible 24/7. Intervention rapide et devis gratuit." />
+        <link href="/styles/animations.css" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -64,45 +65,87 @@ export default function Home({ projects }) {
       <Navigation />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
-        {/* Hero Section */}
-        <section className="text-center mb-16">
-          <div className="bg-gradient-to-r from-sky-600 to-emerald-600 text-white rounded-3xl p-8 lg:p-12 shadow-2xl">
-            <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-              Plomberie d'Urgence
-              <span className="block text-2xl lg:text-3xl font-light mt-2">Casablanca & Région</span>
-            </h1>
-            <p className="text-lg lg:text-xl mb-8 max-w-3xl mx-auto opacity-95">
-              Intervention rapide 24/7 • Devis gratuit • Artisans locaux qualifiés
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`https://wa.me/212707458573?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20site%20pour%20un%20devis.`}
-                className="inline-flex items-center justify-center px-8 py-4 bg-white text-sky-600 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 shadow-lg"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                </svg>
-                WhatsApp Urgence
-              </a>
-              <a
-                href="tel:+212707458573"
-                className="inline-flex items-center justify-center px-8 py-4 bg-emerald-600 text-white rounded-full font-semibold hover:bg-emerald-700 transition-all duration-200 shadow-lg"
-              >
-                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                </svg>
-                Appeler Maintenant
-              </a>
+        {/* Hero Section with Video Background */}
+        <section className="text-center mb-16 relative">
+          {/* Video Background */}
+          <div className="absolute inset-0 -z-10 rounded-3xl overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-sky-600/90 to-emerald-600/90 z-10"></div>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover"
+              poster="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80"
+            >
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
+              {/* Fallback image */}
+              <img
+                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80"
+                alt="Plomberie professionnelle"
+                className="w-full h-full object-cover"
+              />
+            </video>
+          </div>
+          
+          {/* Animated Content */}
+          <div className="bg-gradient-to-r from-sky-600 to-emerald-600 text-white rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden">
+            {/* Animated Background Elements */}
+            <div className="absolute top-0 left-0 w-full h-full">
+              <div className="absolute top-4 left-4 w-2 h-2 bg-white/20 rounded-full animate-pulse"></div>
+              <div className="absolute top-12 right-8 w-3 h-3 bg-white/10 rounded-full animate-ping"></div>
+              <div className="absolute bottom-8 left-12 w-4 h-4 bg-white/15 rounded-full animate-bounce"></div>
+              <div className="absolute bottom-4 right-4 w-2 h-2 bg-white/20 rounded-full animate-pulse"></div>
+              <div className="absolute top-1/2 left-1/3 w-6 h-6 bg-white/5 rounded-full animate-ping"></div>
+            </div>
+            
+            <div className="relative z-20">
+              {/* Animated Badge */}
+              <div className="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-6 animate-bounce">
+                <span className="relative flex h-3 w-3 mr-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span className="text-sm font-medium">Disponible 24/7 • Intervention sous 30min</span>
+              </div>
+              
+              <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in">
+                Plomberie d'Urgence
+                <span className="block text-2xl lg:text-3xl font-light mt-2">Casablanca & Région</span>
+              </h1>
+              <p className="text-lg lg:text-xl mb-8 max-w-3xl mx-auto opacity-95 animate-fade-in-delay">
+                Intervention rapide 24/7 • Devis gratuit • Artisans locaux qualifiés
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay-2">
+                <a
+                  href={`https://wa.me/212707458573?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20site%20pour%20un%20devis.`}
+                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-sky-600 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg className="w-5 h-5 mr-2 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                  </svg>
+                  WhatsApp Urgence
+                </a>
+                <a
+                  href="tel:+212707458573"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-emerald-600 text-white rounded-full font-semibold hover:bg-emerald-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+                >
+                  <svg className="w-5 h-5 mr-2 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                  </svg>
+                  Appeler Maintenant
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Services Grid */}
         <section className="mb-16">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 animate-fade-in">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">🚀 Services par Ville</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Service de plomberie d'urgence dans {projects.length} villes du Maroc
@@ -111,27 +154,49 @@ export default function Home({ projects }) {
 
           {/* High Priority Cities */}
           <div className="mb-12">
-            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-              <span className="w-3 h-3 bg-red-500 rounded-full mr-2"></span>
+            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center animate-slide-left">
+              <span className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></span>
               Villes Prioritaires
             </h3>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {projects
                 .filter(p => citiesByPriority.high.some(city => city.slug === p.citySlug))
-                .map((p) => (
+                .map((p, index) => (
                   <Link
                     key={p.id}
                     href={`/${p.citySlug}`}
-                    className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-red-100 hover:border-red-300"
+                    className="group service-card bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-red-100 hover:border-red-300 animate-fade-in-delay"
+                    style={{ animationDelay: `${index * 0.1}s` }}
                   >
-                    <div className="p-6 lg:p-8">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                    {/* City Image */}
+                    <div className="image-hover-zoom h-48 bg-gradient-to-br from-red-50 to-orange-50 relative overflow-hidden">
+                      <img
+                        src={`https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80`}
+                        alt={`Plomberie ${p.targetCity}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-500 text-white animate-pulse">
                           🔥 Prioritaire
                         </span>
+                      </div>
+                      <div className="absolute bottom-4 left-4 text-white">
+                        <div className="text-sm font-medium">Disponible 24/7</div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-6 lg:p-8">
+                      <div className="flex items-center justify-between mb-4">
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
                           {p.status}
                         </span>
+                        <div className="flex items-center text-yellow-500">
+                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                          </svg>
+                          <span className="ml-1 text-xs">4.9</span>
+                        </div>
                       </div>
                       <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3 group-hover:text-red-600 transition-colors">
                         {p.projectName || "Service de Plomberie"}
@@ -139,11 +204,19 @@ export default function Home({ projects }) {
                       <p className="text-gray-600 mb-4">
                         Service premium 24/7 à {p.targetCity}
                       </p>
-                      <div className="flex items-center text-red-600 font-semibold">
-                        Voir les détails
-                        <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
-                        </svg>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center text-sm text-gray-500">
+                          <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
+                          </svg>
+                          {p.targetCity}
+                        </div>
+                        <div className="flex items-center text-red-600 font-semibold">
+                          Voir les détails
+                          <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                          </svg>
+                        </div>
                       </div>
                     </div>
                   </Link>
