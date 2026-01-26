@@ -244,7 +244,7 @@ export default function Home({ projects }) {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <a
-              href="/blog/plomberie-maarif.html"
+              href="/blog/plomberie-maarif"
               className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
             >
               <div className="p-6 lg:p-8">
@@ -267,7 +267,7 @@ export default function Home({ projects }) {
             </a>
 
             <a
-              href="/blog/depannage-anfa.html"
+              href="/blog/depannage-anfa"
               className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
             >
               <div className="p-6 lg:p-8">
@@ -290,18 +290,18 @@ export default function Home({ projects }) {
             </a>
 
             <a
-              href="/blog/chauffe-eau-casablanca.html"
+              href="/blog/chauffe-eau-casablanca"
               className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
             >
               <div className="p-6 lg:p-8">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800 mb-4">
-                  Chauffe-eau
+                  Casablanca
                 </span>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
-                  Chauffe-eau Casablanca : dépannage & entretien
+                  Chauffe-eau Casablanca : guide complet
                 </h3>
                 <p className="text-gray-600 text-sm mb-4">
-                  Symptômes, entretien et prévention
+                  Installation, dépannage et entretien
                 </p>
                 <div className="flex items-center text-sky-600 font-semibold text-sm">
                   Lire l'article
@@ -313,18 +313,18 @@ export default function Home({ projects }) {
             </a>
 
             <a
-              href="/blog/reparation-fuite-casablanca.html"
+              href="/blog/reparation-fuite-casablanca"
               className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
             >
               <div className="p-6 lg:p-8">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800 mb-4">
-                  Fuite d'eau
+                  Casablanca
                 </span>
                 <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
-                  Réparation fuite d'eau : guide pratique
+                  Réparation fuite Casablanca : diagnostic
                 </h3>
                 <p className="text-gray-600 text-sm mb-4">
-                  Étapes d'urgence et conseils
+                  Détection et réparation des fuites
                 </p>
                 <div className="flex items-center text-sky-600 font-semibold text-sm">
                   Lire l'article

@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   // Check if user is authenticated
   const adminPassword = req.headers['x-admin-password'];
   
-  const expectedPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'plomberie2026';
+  const expectedPassword = 'plomberie2026';
   
   if (adminPassword !== expectedPassword) {
     return res.status(401).json({ error: 'Unauthorized' });

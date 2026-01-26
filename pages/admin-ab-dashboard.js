@@ -17,7 +17,7 @@ export default function AdminABDashboard() {
     try {
       const response = await fetch('/api/admin-ab-dashboard', {
         headers: {
-          'X-Admin-Password': process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'plomberie2026'
+          'X-Admin-Password': 'plomberie2026'
         }
       });
       
@@ -41,7 +41,7 @@ export default function AdminABDashboard() {
     try {
       const response = await fetch(`/api/admin-ab-dashboard?testId=${testId}`, {
         headers: {
-          'X-Admin-Password': process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'plomberie2026'
+          'X-Admin-Password': 'plomberie2026'
         }
       });
       const data = await response.json();

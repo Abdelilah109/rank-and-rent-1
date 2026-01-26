@@ -9,7 +9,7 @@ export default function Admin() {
   const [activeTab, setActiveTab] = useState('dashboard');
 
   // Simple password - in production, use proper authentication
-  const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'plomberie2026';
+  const ADMIN_PASSWORD = 'plomberie2026';
 
   useEffect(() => {
     // Check if already authenticated
