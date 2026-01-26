@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { fetchProjects } from "../lib/notion";
+import { citiesByPriority } from "../lib/moroccan-cities";
 
 export async function getStaticProps() {
   const projects = await fetchProjects();
@@ -90,43 +91,133 @@ export default function Home({ projects }) {
         {/* Services Grid */}
         <section className="mb-16">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Nos Services par Quartier</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">🚀 Services par Ville</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Intervention rapide dans tous les quartiers de Casablanca
+              Service de plomberie d'urgence dans {projects.length} villes du Maroc
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => (
-              <Link
-                key={p.id}
-                href={`/${p.citySlug}`}
-                className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
-              >
-                <div className="p-6 lg:p-8">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800">
-                      {p.targetCity}
-                    </span>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                      {p.status}
-                    </span>
-                  </div>
-                  <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
-                    {p.projectName || "Service de Plomberie"}
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    Service professionnel de plomberie disponible 24/7 à {p.targetCity}
-                  </p>
-                  <div className="flex items-center text-sky-600 font-semibold">
-                    Voir les détails
-                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
-                    </svg>
-                  </div>
-                </div>
-              </Link>
-            ))}
+          {/* High Priority Cities */}
+          <div className="mb-12">
+            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+              <span className="w-3 h-3 bg-red-500 rounded-full mr-2"></span>
+              Villes Prioritaires
+            </h3>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projects
+                .filter(p => citiesByPriority.high.some(city => city.slug === p.citySlug))
+                .map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/${p.citySlug}`}
+                    className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-red-100 hover:border-red-300"
+                  >
+                    <div className="p-6 lg:p-8">
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                          🔥 Prioritaire
+                        </span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                          {p.status}
+                        </span>
+                      </div>
+                      <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3 group-hover:text-red-600 transition-colors">
+                        {p.projectName || "Service de Plomberie"}
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        Service premium 24/7 à {p.targetCity}
+                      </p>
+                      <div className="flex items-center text-red-600 font-semibold">
+                        Voir les détails
+                        <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+            </div>
+          </div>
+
+          {/* Medium Priority Cities */}
+          <div className="mb-12">
+            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+              <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
+              Villes en Expansion
+            </h3>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projects
+                .filter(p => citiesByPriority.medium.some(city => city.slug === p.citySlug))
+                .map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/${p.citySlug}`}
+                    className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-yellow-100 hover:border-yellow-300"
+                  >
+                    <div className="p-6 lg:p-8">
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                          📈 En croissance
+                        </span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                          {p.status}
+                        </span>
+                      </div>
+                      <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3 group-hover:text-yellow-600 transition-colors">
+                        {p.projectName || "Service de Plomberie"}
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        Service rapide à {p.targetCity}
+                      </p>
+                      <div className="flex items-center text-yellow-600 font-semibold">
+                        Voir les détails
+                        <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+            </div>
+          </div>
+
+          {/* All Other Cities */}
+          <div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+              <span className="w-3 h-3 bg-blue-500 rounded-full mr-2"></span>
+              Autres Villes
+            </h3>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {projects
+                .filter(p => 
+                  !citiesByPriority.high.some(city => city.slug === p.citySlug) &&
+                  !citiesByPriority.medium.some(city => city.slug === p.citySlug)
+                )
+                .map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/${p.citySlug}`}
+                    className="group bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 hover:border-blue-300"
+                  >
+                    <div className="p-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                          📍 Disponible
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                        {p.targetCity}
+                      </h3>
+                      <div className="flex items-center text-blue-600 text-sm font-semibold">
+                        Service 24/7
+                        <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+            </div>
           </div>
         </section>
 
