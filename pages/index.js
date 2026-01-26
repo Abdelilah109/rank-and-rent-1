@@ -3,6 +3,7 @@ import Link from "next/link";
 import { fetchProjects } from "../lib/notion";
 import { citiesByPriority } from "../lib/moroccan-cities";
 import Navigation from "../components/Navigation";
+import { CityImage, HeroVideo } from "../components/ImageGallery";
 
 export async function getStaticProps() {
   const projects = await fetchProjects();
@@ -70,22 +71,7 @@ export default function Home({ projects }) {
           {/* Video Background */}
           <div className="absolute inset-0 -z-10 rounded-3xl overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-sky-600/90 to-emerald-600/90 z-10"></div>
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
-              poster="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80"
-            >
-              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-              {/* Fallback image */}
-              <img
-                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80"
-                alt="Plomberie professionnelle"
-                className="w-full h-full object-cover"
-              />
-            </video>
+            <HeroVideo />
           </div>
           
           {/* Animated Content */}
@@ -170,8 +156,8 @@ export default function Home({ projects }) {
                   >
                     {/* City Image */}
                     <div className="image-hover-zoom h-48 bg-gradient-to-br from-red-50 to-orange-50 relative overflow-hidden">
-                      <img
-                        src={`https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80`}
+                      <CityImage 
+                        city={p.targetCity}
                         alt={`Plomberie ${p.targetCity}`}
                         className="w-full h-full object-cover"
                       />

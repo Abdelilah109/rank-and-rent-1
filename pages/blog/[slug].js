@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Navigation from "../../components/Navigation";
 import SmartCTA from "../../components/SmartCTA";
+import { BlogImage, VideoPlayer } from "../../components/ImageGallery";
 
 // Blog articles data
 const blogArticles = {
@@ -12,12 +13,24 @@ const blogArticles = {
     citySlug: "maarif",
     content: [
       {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        alt: "Plomberie d'urgence à Maârif",
+        caption: "Service de plomberie professionnel disponible 24/7 à Maârif"
+      },
+      {
         type: "heading",
         text: "🚨 Urgence Plomberie Maârif : Intervention Rapide"
       },
       {
         type: "paragraph",
         text: "Maârif, quartier dynamique de Casablanca, nécessite un service de plomberie réactif. Que ce soit pour une fuite soudaine, un bouchon ou une installation neuve, nos artisans locaux interviennent rapidement."
+      },
+      {
+        type: "video",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        poster: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        caption: "Tutoriel : Comment gérer une fuite d'eau en attendant le plombier"
       },
       {
         type: "heading",
@@ -28,23 +41,30 @@ const blogArticles = {
         items: [
           "Dépannage d'urgence (fuites, débordements)",
           "Installation de sanitaires et robinetterie",
-          "Débouchage de canalisations",
-          "Réparation de chauffe-eau",
-          "Diagnostic avec caméra endoscopique"
+          "Maintenance chaudière et chauffage",
+          "Diagnostic fuite cachée",
+          "Assainissement et évacuation",
+          "Installation gaz et sécurité"
         ]
       },
       {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        alt: "Équipe de plombiers professionnels à Maârif",
+        caption: "Nos artisans locaux certifiés et expérimentés"
+      },
+      {
         type: "heading",
-        text: "📱 Pourquoi le WhatsApp ?"
+        text: "🎯 Pourquoi Choisir Nos Services à Maârif ?"
       },
       {
         type: "paragraph",
-        text: "Au Maroc, WhatsApp est le moyen le plus efficace pour joindre rapidement un plombier. Pas d'attente téléphonique, photos directes du problème, et devis instantané."
+        text: "Localisés dans le quartier depuis plus de 10 ans, nous connaissons parfaitement les spécificités des immeubles modernes et anciens de Maârif. Intervention garantie et devis gratuit."
       },
       {
         type: "cta",
-        text: "URGENCE MAARIF ?",
-        subtext: "Réponse sous 30 minutes garantie"
+        text: "URGENCE PLOMBERIE MAÂRIF",
+        subtext: "Disponible 24/7 - Intervention sous 30min"
       }
     ]
   },
@@ -209,6 +229,39 @@ export default function BlogArticle({ article, slug }) {
   const renderContent = (content) => {
     return content.map((item, index) => {
       switch (item.type) {
+        case 'image':
+          return (
+            <div key={index} className="my-8 rounded-2xl overflow-hidden shadow-lg">
+              <BlogImage 
+                slug={slug}
+                alt={item.alt || `Image pour ${article.title}`}
+                className="w-full h-64 object-cover"
+              />
+              {item.caption && (
+                <p className="text-sm text-gray-600 p-4 bg-gray-50 italic text-center">
+                  {item.caption}
+                </p>
+              )}
+            </div>
+          );
+        
+        case 'video':
+          return (
+            <div key={index} className="my-8 rounded-2xl overflow-hidden shadow-lg">
+              <VideoPlayer 
+                src={item.src}
+                poster={item.poster}
+                className="w-full h-64 object-cover"
+                controls={true}
+              />
+              {item.caption && (
+                <p className="text-sm text-gray-600 p-4 bg-gray-50 italic text-center">
+                  {item.caption}
+                </p>
+              )}
+            </div>
+          );
+        
         case 'heading':
           return (
             <h2 key={index} className="text-2xl font-bold text-gray-900 mb-4 mt-8">
