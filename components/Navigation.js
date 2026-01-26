@@ -44,14 +44,6 @@ export default function Navigation() {
               </div>
             </div>
 
-            <Link href="/ab-dashboard" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-              A/B Tests
-            </Link>
-            
-            <Link href="/analytics" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-              Analytics
-            </Link>
-
             <div className="relative group">
               <button className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center">
                 Blog
@@ -119,15 +111,6 @@ export default function Navigation() {
               <Link href="/tanger" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base">Tanger</Link>
               <Link href="/maarif" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base">Maarif</Link>
               <Link href="/anfa" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base">Anfa</Link>
-            </div>
-
-            <div className="border-t pt-2">
-              <Link href="/ab-dashboard" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium">
-                A/B Tests
-              </Link>
-              <Link href="/analytics" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium">
-                Analytics
-              </Link>
             </div>
 
             <div className="border-t pt-2">

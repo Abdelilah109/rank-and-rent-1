@@ -179,7 +179,7 @@ export default function Admin() {
               {/* Embedded A/B Dashboard */}
               <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                 <iframe
-                  src="/ab-dashboard"
+                  src="/admin-ab-dashboard"
                   className="w-full h-96 border-0"
                   title="A/B Testing Dashboard"
                 />
@@ -197,7 +197,7 @@ export default function Admin() {
               {/* Embedded Analytics Dashboard */}
               <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                 <iframe
-                  src="/analytics"
+                  src="/admin-analytics"
                   className="w-full h-96 border-0"
                   title="Analytics Dashboard"
                 />
