@@ -2,6 +2,8 @@ import Head from "next/head";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { fetchCitySlugs, fetchProjectByCitySlug } from "../lib/notion";
+import ABTestedHeadline from "../components/ABTestedHeadline";
+import SmartCTA from "../components/SmartCTA";
 
 function formatWhatsAppE164(number) {
   const cleaned = (number || "").toString().replace(/\D/g, "");
@@ -92,22 +94,20 @@ export default function CityLanding({ project }) {
               <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">
                 Service local • {project.targetCity}
               </p>
-              <h1 className="mt-4 text-4xl font-bold leading-tight text-slate-900 md:text-5xl">
-                {project.projectName}
-              </h1>
+              <ABTestedHeadline 
+                citySlug={project.citySlug} 
+                targetCity={project.targetCity} 
+                language={lang}
+              />
               <p className="mt-4 text-lg text-slate-600">
                 Intervention rapide, communication claire et prise en charge mobile-first.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a
-                  href={waLink}
-                  className="inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-base font-semibold text-white shadow-lg"
-                  style={{ backgroundColor: "#25d366" }}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  WhatsApp
-                </a>
+                <SmartCTA 
+                citySlug={project.citySlug} 
+                targetCity={project.targetCity} 
+                language={lang}
+              />
                 <div className="text-sm text-slate-500">
                   Statut : <span className="font-semibold text-slate-700">{project.status || "—"}</span>
                 </div>
