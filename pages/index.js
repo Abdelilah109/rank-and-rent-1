@@ -4,6 +4,7 @@ import { fetchProjects } from "../lib/notion";
 import { citiesByPriority } from "../lib/moroccan-cities";
 import Navigation from "../components/Navigation";
 import { CityImage, HeroVideo } from "../components/ImageGallery";
+import Footer from "../components/Footer";
 
 export async function getStaticProps() {
   const projects = await fetchProjects();
@@ -270,12 +271,20 @@ export default function Home({ projects }) {
                     href={`/${p.citySlug}`}
                     className="group bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 hover:border-blue-300"
                   >
-                    <div className="p-4">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    <div className="image-hover-zoom h-32 bg-gradient-to-br from-blue-50 to-indigo-50 relative overflow-hidden">
+                      <CityImage 
+                        city={p.targetCity}
+                        alt={`Plomberie ${p.targetCity}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                      <div className="absolute top-2 left-2">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-500 text-white">
                           📍 Disponible
                         </span>
                       </div>
+                    </div>
+                    <div className="p-4">
                       <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                         {p.targetCity}
                       </h3>
@@ -288,6 +297,114 @@ export default function Home({ projects }) {
                     </div>
                   </Link>
                 ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Creative Content Block */}
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">🎯 Pourquoi Nous Choisir ?</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              L'excellence de notre service de plomberie à travers tout le Maroc
+            </p>
+          </div>
+          
+          <div className="grid gap-8 md:grid-cols-3">
+            {/* Trust & Expertise */}
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl">🏆</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Confiance & Expertise</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=300&h=200&fit=crop" 
+                    alt="Expert plombier"
+                    className="rounded-lg shadow-md"
+                  />
+                </div>
+                <p className="text-gray-700">Artisans certifiés avec plus de 10 ans d'expérience</p>
+                <ul className="text-left text-gray-600 space-y-2">
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Formation continue et certifications</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Équipement de dernière génération</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Garantie sur tous travaux</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Speed & Availability */}
+            <div className="bg-gradient-to-br from-emerald-50 to-green-50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300">
+              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl">⚡</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Rapidité & Disponibilité</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" 
+                    alt="Emergency service"
+                    className="rounded-lg shadow-md"
+                  />
+                </div>
+                <p className="text-gray-700">Intervention sous 30 minutes, 24/7</p>
+                <ul className="text-left text-gray-600 space-y-2">
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Service d'urgence prioritaire</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Disponible jours fériés</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Suivi téléphonique</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Quality & Innovation */}
+            <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300">
+              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl">💎</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Qualité & Innovation</h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1566073771259-6a8506099975?w=300&h=200&fit=crop" 
+                    alt="Quality tools"
+                    className="rounded-lg shadow-md"
+                  />
+                </div>
+                <p className="text-gray-700">Matériaux premium et techniques modernes</p>
+                <ul className="text-left text-gray-600 space-y-2">
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Pièces certifiées</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Techniques de diagnostic avancées</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">✓</span>
+                    <span>Solutions durables</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -396,6 +513,8 @@ export default function Home({ projects }) {
           </div>
         </section>
       </main>
+
+      <Footer />
     </>
   );
 }
