@@ -1,13 +1,22 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
+import { useRouter } from 'next/router';
 
 export default function AdminAnalytics() {
+  const router = useRouter();
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedCity, setSelectedCity] = useState('all');
   const [error, setError] = useState('');
 
   useEffect(() => {
+    // Check authentication
+    const auth = localStorage.getItem('admin_authenticated');
+    if (auth !== 'true') {
+      router.push('/admin');
+      return;
+    }
+    
     fetchAnalytics();
     const interval = setInterval(fetchAnalytics, 60000); // Refresh every minute
     return () => clearInterval(interval);

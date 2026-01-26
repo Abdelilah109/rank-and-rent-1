@@ -1,13 +1,22 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
+import { useRouter } from 'next/router';
 
 export default function AdminABDashboard() {
+  const router = useRouter();
   const [tests, setTests] = useState([]);
   const [selectedTest, setSelectedTest] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
+    // Check authentication
+    const auth = localStorage.getItem('admin_authenticated');
+    if (auth !== 'true') {
+      router.push('/admin');
+      return;
+    }
+    
     fetchTests();
     const interval = setInterval(fetchTests, 30000); // Refresh every 30 seconds
     return () => clearInterval(interval);
