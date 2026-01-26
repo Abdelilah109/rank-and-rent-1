@@ -68,6 +68,20 @@ export default function Navigation() {
                 </div>
               </div>
             </div>
+
+            <div className="relative group">
+              <button className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center">
+                Admin
+                <svg className="ml-1 h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd"/>
+                </svg>
+              </button>
+              <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <div className="py-1">
+                  <Link href="/admin" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">🔐 Admin Dashboard</Link>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -113,6 +127,12 @@ export default function Navigation() {
               </Link>
               <Link href="/analytics" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium">
                 Analytics
+              </Link>
+            </div>
+
+            <div className="border-t pt-2">
+              <Link href="/admin" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium">
+                🔐 Admin Dashboard
               </Link>
             </div>
 
