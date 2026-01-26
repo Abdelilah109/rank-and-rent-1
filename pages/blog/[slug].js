@@ -75,12 +75,24 @@ const blogArticles = {
     citySlug: "anfa",
     content: [
       {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1200&h=800&fit=crop",
+        alt: "Dépannage plomberie Anfa",
+        caption: "Service de dépannage professionnel disponible 24/7 à Anfa"
+      },
+      {
         type: "heading",
         text: "⚡ Dépannage Express Anfa"
       },
       {
         type: "paragraph",
         text: "Le quartier Anfa, avec ses immeubles modernes et résidences, demande un service de plomberie professionnel et rapide. Nos experts connaissent parfaitement les spécificités du quartier."
+      },
+      {
+        type: "video",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        poster: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&h=800&fit=crop",
+        caption: "Tutoriel : Que faire en cas de fuite d'eau à Anfa"
       },
       {
         type: "heading",
@@ -95,6 +107,12 @@ const blogArticles = {
           "Diagnostic fuite cachée",
           "Intervention discrète et propre"
         ]
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1566073771259-6a8506099975?w=1200&h=800&fit=crop",
+        alt: "Équipe de plombiers Anfa",
+        caption: "Nos experts spécialisés pour le quartier Anfa"
       },
       {
         type: "heading",
@@ -118,12 +136,24 @@ const blogArticles = {
     citySlug: "casablanca",
     content: [
       {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&h=800&fit=crop",
+        alt: "Installation chauffe-eau Casablanca",
+        caption: "Service professionnel d'installation et dépannage de chauffe-eau"
+      },
+      {
         type: "heading",
         text: "🔥 Chauffe-eau : Le Confort au Quotidien"
       },
       {
         type: "paragraph",
         text: "Une panne de chauffe-eau à Casablanca ? Pas de panique ! Nos techniciens interviennent rapidement pour rétablir votre eau chaude, essentielle au confort marocain."
+      },
+      {
+        type: "video",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+        poster: "https://images.unsplash.com/photo-1571019613454-1ba2d42d2d85?w=1200&h=800&fit=crop",
+        caption: "Tutoriel : Entretien de base de votre chauffe-eau"
       },
       {
         type: "heading",
@@ -138,6 +168,12 @@ const blogArticles = {
           "Changement groupe de sécurité",
           "Mise aux normes gaz"
         ]
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1581092796581-5c684c8a5c5a?w=1200&h=800&fit=crop",
+        alt: "Technicien chauffe-eau Casablanca",
+        caption: "Nos experts certifiés pour tous types de chauffe-eau"
       },
       {
         type: "heading",
@@ -161,12 +197,24 @@ const blogArticles = {
     citySlug: "casablanca",
     content: [
       {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1581092796581-5c684c8a5c5a?w=1200&h=800&fit=crop",
+        alt: "Réparation fuite d'eau Casablanca",
+        caption: "Service de détection et réparation de fuites professionnel"
+      },
+      {
         type: "heading",
         text: "💧 Fuite d'Eau : Urgence à Casablanca"
       },
       {
         type: "paragraph",
         text: "Une fuite peut causer des dégâts importants dans votre appartement ou maison à Casablanca. Intervention rapide indispensable pour limiter les dommages."
+      },
+      {
+        type: "video",
+        src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        poster: "https://images.unsplash.com/photo-1566073771259-6a8506099975?w=1200&h=800&fit=crop",
+        caption: "Tutoriel : Comment identifier une fuite d'eau"
       },
       {
         type: "heading",
@@ -181,6 +229,12 @@ const blogArticles = {
           "Fuite réservoir WC",
           "Fuite toiture et terrasse"
         ]
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1571019613454-1ba2d42d2d85?w=1200&h=800&fit=crop",
+        alt: "Équipement de détection de fuites",
+        caption: "Matériel professionnel pour localiser les fuites cachées"
       },
       {
         type: "heading",
