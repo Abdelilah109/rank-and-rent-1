@@ -1,3 +1,4 @@
+import Head from "next/head";
 import Link from "next/link";
 import { fetchProjects } from "../lib/notion";
 
@@ -14,85 +15,225 @@ export async function getStaticProps() {
 
 export default function Home({ projects }) {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-bold">Rank & Rent Morocco</h1>
-        <p className="text-sm text-slate-600">
-          Pages générées depuis Notion (Project Name, Target City, Status).
-        </p>
-      </header>
+    <>
+      <Head>
+        <title>Plomberie d'Urgence Casablanca | Service 24/7 | Devis Gratuit</title>
+        <meta name="description" content="Service de plomberie d'urgence à Casablanca, disponible 24/7. Intervention rapide, devis gratuit et artisans locaux qualifiés." />
+        <meta name="keywords" content="plomberie Casablanca, dépannage plomberie, urgence plomberie, fuite d'eau Casablanca, plombier Casablanca 24/7" />
+        <link rel="canonical" href="https://rank-and-rent-1.vercel.app/" />
+        <meta property="og:title" content="Plomberie d'Urgence Casablanca | Service 24/7" />
+        <meta property="og:description" content="Service de plomberie d'urgence à Casablanca, disponible 24/7. Intervention rapide et devis gratuit." />
+        <meta property="og:url" content="https://rank-and-rent-1.vercel.app/" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Plomberie d'Urgence Casablanca | Service 24/7" />
+        <meta name="twitter:description" content="Service de plomberie d'urgence à Casablanca, disponible 24/7. Intervention rapide et devis gratuit." />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "Plomberie d'Urgence Casablanca",
+              description: "Service de plomberie d'urgence à Casablanca, disponible 24/7. Intervention rapide et devis gratuit.",
+              url: "https://rank-and-rent-1.vercel.app/",
+              telephone: "+212707458573",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Casablanca",
+                addressCountry: "MA"
+              },
+              openingHours: "Mo-Su 00:00-23:59",
+              availableLanguage: ["fr", "ar"]
+            })
+          }}
+        />
+      </Head>
 
-      <section className="mt-10 grid gap-6 md:grid-cols-2">
-        {projects.map((p) => (
-          <Link
-            key={p.id}
-            href={`/${p.citySlug}`}
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-slate-200"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">{p.targetCity}</p>
-                <h2 className="mt-2 text-xl font-bold text-slate-900">{p.projectName || "Projet"}</h2>
-                <p className="mt-2 text-sm text-slate-600">Statut : {p.status || "—"}</p>
-              </div>
-              {p.imageUrl ? (
-                // Prefer OneDrive direct-download image URLs in Notion.
-                <img
-                  src={p.imageUrl}
-                  alt={p.projectName || p.targetCity}
-                  className="h-16 w-16 rounded-xl object-cover"
-                  loading="lazy"
-                />
-              ) : null}
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
+        {/* Hero Section */}
+        <section className="text-center mb-16">
+          <div className="bg-gradient-to-r from-sky-600 to-emerald-600 text-white rounded-3xl p-8 lg:p-12 shadow-2xl">
+            <h1 className="text-4xl lg:text-6xl font-bold mb-6">
+              Plomberie d'Urgence
+              <span className="block text-2xl lg:text-3xl font-light mt-2">Casablanca & Région</span>
+            </h1>
+            <p className="text-lg lg:text-xl mb-8 max-w-3xl mx-auto opacity-95">
+              Intervention rapide 24/7 • Devis gratuit • Artisans locaux qualifiés
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href={`https://wa.me/212707458573?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20site%20pour%20un%20devis.`}
+                className="inline-flex items-center justify-center px-8 py-4 bg-white text-sky-600 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200 shadow-lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+                WhatsApp Urgence
+              </a>
+              <a
+                href="tel:+212707458573"
+                className="inline-flex items-center justify-center px-8 py-4 bg-emerald-600 text-white rounded-full font-semibold hover:bg-emerald-700 transition-all duration-200 shadow-lg"
+              >
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                </svg>
+                Appeler Maintenant
+              </a>
             </div>
-          </Link>
-        ))}
-      </section>
+          </div>
+        </section>
 
-      <section className="mt-14">
-        <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">Blog</p>
-        <h2 className="mt-2 text-2xl font-bold text-slate-900">Articles récents</h2>
-        <p className="mt-3 text-sm text-slate-600">Guides pratiques pour le SEO local au Maroc.</p>
+        {/* Services Grid */}
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Nos Services par Quartier</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Intervention rapide dans tous les quartiers de Casablanca
+            </p>
+          </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <a
-            href="/blog/plomberie-maarif.html"
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-slate-200"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">Maârif</p>
-            <h3 className="mt-3 text-lg font-semibold text-slate-900">
-              Plomberie à Maârif : urgences et solutions rapides
-            </h3>
-          </a>
-          <a
-            href="/blog/depannage-anfa.html"
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-slate-200"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">Anfa</p>
-            <h3 className="mt-3 text-lg font-semibold text-slate-900">
-              Dépannage plomberie Anfa : intervention rapide
-            </h3>
-          </a>
-          <a
-            href="/blog/chauffe-eau-casablanca.html"
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-slate-200"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">Chauffe-eau</p>
-            <h3 className="mt-3 text-lg font-semibold text-slate-900">
-              Chauffe-eau Casablanca : dépannage & entretien
-            </h3>
-          </a>
-          <a
-            href="/blog/reparation-fuite-casablanca.html"
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-slate-200"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-sky-600">Fuite d’eau</p>
-            <h3 className="mt-3 text-lg font-semibold text-slate-900">
-              Réparation fuite d’eau : guide pratique
-            </h3>
-          </a>
-        </div>
-      </section>
-    </main>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <Link
+                key={p.id}
+                href={`/${p.citySlug}`}
+                className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+              >
+                <div className="p-6 lg:p-8">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800">
+                      {p.targetCity}
+                    </span>
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                      {p.status}
+                    </span>
+                  </div>
+                  <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
+                    {p.projectName || "Service de Plomberie"}
+                  </h3>
+                  <p className="text-gray-600 mb-4">
+                    Service professionnel de plomberie disponible 24/7 à {p.targetCity}
+                  </p>
+                  <div className="flex items-center text-sky-600 font-semibold">
+                    Voir les détails
+                    <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                    </svg>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Blog Section */}
+        <section>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Guides & Conseils</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Articles pratiques pour gérer les urgences de plomberie
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <a
+              href="/blog/plomberie-maarif.html"
+              className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+            >
+              <div className="p-6 lg:p-8">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800 mb-4">
+                  Maârif
+                </span>
+                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
+                  Plomberie à Maârif : urgences et solutions rapides
+                </h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Les bons réflexes en cas d'urgence
+                </p>
+                <div className="flex items-center text-sky-600 font-semibold text-sm">
+                  Lire l'article
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <a
+              href="/blog/depannage-anfa.html"
+              className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+            >
+              <div className="p-6 lg:p-8">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800 mb-4">
+                  Anfa
+                </span>
+                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
+                  Dépannage plomberie Anfa : intervention rapide
+                </h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Signes d'alerte et actions immédiates
+                </p>
+                <div className="flex items-center text-sky-600 font-semibold text-sm">
+                  Lire l'article
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <a
+              href="/blog/chauffe-eau-casablanca.html"
+              className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+            >
+              <div className="p-6 lg:p-8">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800 mb-4">
+                  Chauffe-eau
+                </span>
+                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
+                  Chauffe-eau Casablanca : dépannage & entretien
+                </h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Symptômes, entretien et prévention
+                </p>
+                <div className="flex items-center text-sky-600 font-semibold text-sm">
+                  Lire l'article
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <a
+              href="/blog/reparation-fuite-casablanca.html"
+              className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+            >
+              <div className="p-6 lg:p-8">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800 mb-4">
+                  Fuite d'eau
+                </span>
+                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
+                  Réparation fuite d'eau : guide pratique
+                </h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Étapes d'urgence et conseils
+                </p>
+                <div className="flex items-center text-sky-600 font-semibold text-sm">
+                  Lire l'article
+                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+    </>
   );
 }
