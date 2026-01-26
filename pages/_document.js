@@ -94,16 +94,16 @@ export default function Document() {
                 "@type": "Offer",
                 priceSpecification: {
                   "@type": "PriceSpecification",
-                    priceCurrency": "MAD",
-                    price: "0",
-                    priceComponent: [
-                      {
-                        "@type": "UnitPriceSpecification",
-                            name: "Consultation",
-                            price: "0",
-                            priceCurrency: "MAD"
-                      }
-                    ]
+                  priceCurrency: "MAD",
+                  price: "0",
+                  priceComponent: [
+                    {
+                      "@type": "UnitPriceSpecification",
+                      name: "Consultation",
+                      price: "0",
+                      priceCurrency: "MAD"
+                    }
+                  ]
                 }
               }
             })

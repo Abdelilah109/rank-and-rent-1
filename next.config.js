@@ -14,10 +14,7 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   swcMinify: true,
-  experimental: {
-    optimizeCss: true,
-    optimizePackageImports: ['@notionhq/client']
-  },
+  // Remove experimental optimizeCss to avoid critters dependency
   async headers() {
     return [
       {
