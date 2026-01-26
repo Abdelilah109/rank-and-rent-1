@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { fetchProjects } from "../lib/notion";
 import { citiesByPriority } from "../lib/moroccan-cities";
+import Navigation from "../components/Navigation";
 
 export async function getStaticProps() {
   const projects = await fetchProjects();
@@ -36,7 +37,7 @@ export default function Home({ projects }) {
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               name: "Plomberie d'Urgence Casablanca",
-              description: "Service de plomberie d'urgence à Casablanca, disponible 24/7. Intervention rapide et devis gratuit.",
+              description: "Service de plomberie d'urgence 24/7 à Casablanca et environs",
               url: "https://rank-and-rent-1.vercel.app/",
               telephone: "+212707458573",
               address: {
@@ -45,11 +46,22 @@ export default function Home({ projects }) {
                 addressCountry: "MA"
               },
               openingHours: "Mo-Su 00:00-23:59",
-              availableLanguage: ["fr", "ar"]
+              availableLanguage: ["fr", "ar"],
+              areaServed: "Casablanca",
+              serviceType: "Emergency Plumbing",
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+212707458573",
+                contactType: "emergency",
+                availableLanguage: ["fr", "ar"],
+                areaServed: "Casablanca"
+              }
             })
           }}
         />
       </Head>
+
+      <Navigation />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
         {/* Hero Section */}

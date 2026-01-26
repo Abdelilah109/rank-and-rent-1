@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import Head from 'next/head';
+import Head from "next/head";
+import { useState, useEffect } from "react";
+import Navigation from "../components/Navigation";
 
 export default function Analytics() {
   const [analytics, setAnalytics] = useState(null);
@@ -80,6 +81,8 @@ export default function Analytics() {
         <title>Analytics | Plomberie Casablanca</title>
         <meta name="description" content="Tableau de bord analytics pour les tests A/B" />
       </Head>
+
+      <Navigation />
 
       <div className="min-h-screen bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

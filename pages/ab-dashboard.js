@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import Head from 'next/head';
+import Head from "next/head";
+import { useState, useEffect } from "react";
+import Navigation from "../components/Navigation";
 
 export default function ABDashboard() {
   const [tests, setTests] = useState([]);
@@ -61,6 +62,8 @@ export default function ABDashboard() {
         <title>Dashboard A/B Testing | Plomberie Casablanca</title>
         <meta name="description" content="Tableau de bord des tests A/B pour optimiser les titres" />
       </Head>
+
+      <Navigation />
 
       <div className="min-h-screen bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

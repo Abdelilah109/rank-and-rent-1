@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { fetchCitySlugs, fetchProjectByCitySlug } from "../lib/notion";
 import ABTestedHeadline from "../components/ABTestedHeadline";
 import SmartCTA from "../components/SmartCTA";
+import Navigation from "../components/Navigation";
 
 function formatWhatsAppE164(number) {
   const cleaned = (number || "").toString().replace(/\D/g, "");
@@ -72,20 +73,7 @@ export default function CityLanding({ project }) {
         />
       </Head>
 
-      <header className="bg-white shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div>
-            <p className="text-lg font-semibold text-slate-900">{project.projectName}</p>
-            <p className="text-xs text-slate-500">{project.targetCity} • 24/7</p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 px-5 text-sm font-semibold text-slate-700"
-          >
-            Retour
-          </Link>
-        </div>
-      </header>
+      <Navigation />
 
       <main>
         <section className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-slate-100">
